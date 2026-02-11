@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The Aura Experience - Fine Dining</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="js/components.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d9b74a",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#201c12",
+                        "surface-dark": "#2a251a", // Derived from primary/bg-dark
+                        "surface-darker": "#18150d", // Darker variant
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #201c12;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3d3624;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d9b74a;
+        }
+
+        .text-stroke-gold {
+            -webkit-text-stroke: 1px #d9b74a;
+            color: transparent;
+        }
+
+        /* Subtle noise texture overlay */
+        .noise-bg {
+            position: relative;
+        }
+
+        .noise-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200 antialiased selection:bg-primary selection:text-background-dark overflow-x-hidden">
+
+    <aura-header></aura-header>
+
+    <main class="">
+        <!-- Section 1: Hero / Intro -->
+        <section class="relative h-screen flex items-center justify-center overflow-hidden noise-bg">
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img alt="Abstract dark smoke and gold lighting atmosphere"
+                    class="w-full h-full object-cover opacity-40"
+                    data-alt="Abstract dark ambient lighting in restaurant"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY-OQpFDNXUoYmGXMqGRHqSU9wVHCuH5jQctSAg41ahm1ycxeW3BUwy8gio5C0yEMSiF1A97TXRg0x7c2sPenL4z4V_2p7JWQ86vSCOt1z65csE3IGHbbMYv41EB0Xezo5FkiYzidFNtBK_Jv454RFAFoWVL7B9Fvx8FlCLl9muWAcWnOni1aS47o8yqHCdrQn_UvcgwWL4jQfw_9qMCjd7qK5ll4Qpwhy--GP295wocURa2CuNwEKmegNS3u67BC2Wc8vKS14vYM2" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-b from-background-dark via-background-dark/50 to-background-dark">
+                </div>
+            </div>
+            <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+                <p class="text-primary text-sm uppercase tracking-[0.3em] mb-6 animate-pulse">Welcome to Aura</p>
+                <h1 class="text-6xl md:text-8xl font-medium tracking-tight text-white mb-8 leading-tight">
+                    Where Chaos <br />
+                    <span class="italic font-light text-primary/90">Meets Silence</span>
+                </h1>
+                <p class="text-gray-400 max-w-lg mx-auto leading-loose text-lg font-light">
+                    A gastronomic journey exploring the duality of nature and architecture.
+                    Experience the unexpected harmony of raw ingredients and refined spaces.
+                </p>
+                <div class="mt-16 flex flex-col items-center">
+                    <span class="text-[10px] uppercase tracking-widest text-gray-500 mb-2">Scroll to Explore</span>
+                    <div class="w-[1px] h-16 bg-gradient-to-b from-primary to-transparent"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Section 2: The Kitchen (B&W) vs Concept -->
+        <section class="relative flex flex-col lg:flex-row min-h-screen">
+            <!-- Left: Text Content -->
+            <div
+                class="w-full lg:w-1/2 bg-surface-dark flex items-center justify-center p-12 lg:p-24 order-2 lg:order-1 relative border-r border-white/5">
+                <!-- Decorative line -->
+                <div class="absolute top-0 left-12 h-full w-[1px] bg-white/5 hidden lg:block"></div>
+                <div class="max-w-md relative z-10">
+                    <span class="block text-primary text-xs font-bold uppercase tracking-widest mb-6">01 — The
+                        Craft</span>
+                    <h2 class="text-5xl md:text-6xl text-white font-light mb-12 leading-none">
+                        Chaos refined <br />
+                        <span class="text-stroke-gold italic font-bold">into silence.</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg leading-relaxed font-light mb-8">
+                        Behind the heavy velvet curtains, the kitchen is a symphony of controlled intensity. Fire,
+                        steam, and steel collide to transform raw matter into ethereal experiences.
+                    </p>
+                    <p class="text-gray-500 leading-relaxed font-light text-sm">
+                        Our chefs operate with the precision of surgeons and the soul of artists. Every plate is a
+                        frozen moment of this volatile process, presented in perfect stillness.
+                    </p>
+                </div>
+            </div>
+            <!-- Right: Image (B&W Kitchen) -->
+            <div class="w-full lg:w-1/2 h-[50vh] lg:h-auto relative overflow-hidden order-1 lg:order-2 group">
+                <img alt="Black and white chef plating food with focus and steam"
+                    class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 transition-transform duration-1000 group-hover:scale-105"
+                    data-alt="Chef hands plating food black and white"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnjrADMVeCpWo59RVRE5bVwfJcz9IxJcvGGT-Pne3Rvn6qSE4vaV4xM6tByxT8lT-2rLaHiLgzgUrv6AgIBTlalWdfFIvzVmyLjifqJ4RwyHqSiGI1j4rnFp_anDYXjePMuOR1MWYyB3W0w8CHkKmMRmsa6Niv0iFJiiznLHSBYT3ezPCXj2gGSM3srJukaCE3wCsQzumG63-xhmSe0rEqJNF2emYHYYG7blyTicZwWeyayPg4ZI7vgouoXPalwJk_LREqIUVRQTE5" />
+                <div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+            </div>
+        </section>
+        <!-- Section 3: The Dining Room (Vibrant Architecture) -->
+        <section class="relative flex flex-col lg:flex-row min-h-screen bg-background-dark">
+            <!-- Left: Image (Architectural) -->
+            <div class="w-full lg:w-1/2 h-[50vh] lg:h-auto relative overflow-hidden group">
+                <img alt="Warm golden lighting in a luxurious modern dining room"
+                    class="absolute inset-0 w-full h-full object-cover saturate-0 group-hover:saturate-100 transition-all duration-1000 ease-out opacity-80 group-hover:opacity-100"
+                    data-alt="Luxurious golden dining room interior"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6NMbqs8grXA4W119rB1srONKX9GLtAP_y_3GJGjs254LvO9i7kNH3i6IjyyrC1yhyFVFbOBOI7Ug7nelcDbiQ-6mNvgQnfuB4b7vooiDRpHUvJ7ktQheUq3MEqGA_agNOCX_AzF18wedeIROAZ41oOg5X6TN5DMZxDTRiE68d32qOtA-c2J_ixOcySZrzG3hWYBb1awGgBWFkt0qCW85fiTtB6ETxp70uyKXKxz3sVUWbcuhV3sjbnM1NTdYg6QFU3wqEfrV1AhQF" />
+                <!-- Gradient Overlay for text readability if needed -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent lg:hidden">
+                </div>
+            </div>
+            <!-- Right: Text Content -->
+            <div class="w-full lg:w-1/2 flex items-center justify-center p-12 lg:p-24 relative border-l border-white/5">
+                <!-- Decorative Circle -->
+                <div
+                    class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-64 h-64 rounded-full border border-primary/10 pointer-events-none hidden lg:block">
+                </div>
+                <div class="max-w-md">
+                    <span class="block text-primary text-xs font-bold uppercase tracking-widest mb-6">02 — The
+                        Atmosphere</span>
+                    <h2 class="text-5xl md:text-6xl text-white font-light mb-12 leading-none">
+                        Immersive <br />
+                        <span class="italic text-primary">Tranquility.</span>
+                    </h2>
+                    <blockquote class="border-l-2 border-primary pl-6 mb-10">
+                        <p class="text-2xl text-gray-300 italic font-light leading-snug">
+                            "The architecture doesn't just house the guests; it embraces them."
+                        </p>
+                    </blockquote>
+                    <p class="text-gray-400 text-lg leading-relaxed font-light mb-8">
+                        Step out of the city and into a golden hour that never ends. The dining room is designed to
+                        suspend time, with acoustics that hush the world and lighting that sculpts the mood.
+                    </p>
+                    <ul class="space-y-4 mt-8">
+                        <li class="flex items-center text-sm text-gray-500 uppercase tracking-widest">
+                            <span class="w-2 h-2 bg-primary rounded-full mr-4"></span>
+                            Bespoke Lighting
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500 uppercase tracking-widest">
+                            <span class="w-2 h-2 bg-primary rounded-full mr-4"></span>
+                            Acoustic Velvet
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500 uppercase tracking-widest">
+                            <span class="w-2 h-2 bg-primary rounded-full mr-4"></span>
+                            Minimalist Stone
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- Section 4: The Ingredients (Macro/Grid) -->
+        <section class="py-32 px-6 bg-surface-darker border-t border-white/5 relative overflow-hidden">
+            <!-- Background Texture -->
+            <div
+                class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none">
+            </div>
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-24 border-b border-white/10 pb-12">
+                    <div>
+                        <span class="text-primary text-xs font-bold uppercase tracking-widest block mb-4">03 — The
+                            Source</span>
+                        <h2 class="text-5xl text-white font-light">Honest Matter</h2>
+                    </div>
+                    <p class="text-gray-400 max-w-sm text-right mt-8 md:mt-0 font-light leading-relaxed">
+                        We work with a tight circle of local producers who understand that flavor is born in the soil,
+                        not the pan.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="group cursor-pointer">
+                        <div class="relative overflow-hidden aspect-[4/5] mb-6 rounded">
+                            <img alt="Close up macro of raw mushroom texture"
+                                class="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                                data-alt="Macro texture of oyster mushroom"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCFlH0hC-J7p0_IDdjwxvduh94An5t2Vxw__NZuPqqJ_dVRXTJw8ZY9guLcw_7RIT0svFPNayh62rq232GvO3j2GbBlfVT0ibYj8FOVChP6ulXpRdnIeFvvQzKAcuWQ1az4GPGadC7xbneZEW50nGJuFf-vgipI_PY-s_dpdq8SvVwSfZSeR6x5HlOvp32szrI80Jj5NxtMHAa6UYVG-dRLU4_EL1htEcjc98i4mt0qGzy0BRBQPQBAnGpO5YRoRHSYWFODMNGU_0Q" />
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors">
+                            </div>
+                        </div>
+                        <h3 class="text-2xl text-white font-light group-hover:text-primary transition-colors">Forest
+                            Fungi</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-light">Wild harvested / North Region</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="group cursor-pointer md:mt-16">
+                        <div class="relative overflow-hidden aspect-[4/5] mb-6 rounded">
+                            <img alt="Raw fresh fish scales macro texture"
+                                class="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                                data-alt="Macro texture of fresh fish skin"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv8mO9q7QLzi1YYxCrUX5HG9Kay9kWkgE9sDraW2F5va86d8oSlSbxRTeFmm4KGm7J0ezUZ9-BFG7UX3ScfPwysAo1NdGBD8ZMk6yySkwLfVCAdZm8d7F1W6O0XdQ2Pia2sxng8w2enuunXo4MERyMRPKaW_7KnQ7QV6zF_jY8KzWT1vPPBuZXfJQIxonCgxvJAy4AvJio8FXbn-7_qYJZ4xbDMrJjG5siq3ESaqOiwv4d08jgpPLYIdhWV-BbQz1A4eMqodDa1Kz_" />
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors">
+                            </div>
+                        </div>
+                        <h3 class="text-2xl text-white font-light group-hover:text-primary transition-colors">Coastal
+                            Catch</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-light">Line caught / Daily Dawn</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="group cursor-pointer">
+                        <div class="relative overflow-hidden aspect-[4/5] mb-6 rounded">
+                            <img alt="Dark macro photography of coffee beans or spices"
+                                class="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                                data-alt="Macro texture of dark spices"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuHowoNsz-bhEyS6qBr7TaHe1dDQdgQ593XCi2nnJvIbhtEgeZm7L6KXoJPeoRAru1YeessErWqlM7GYpLWx5m6Fnnuqrba4snotZ7ofKQn-O9jAyRB3glak2iImPI8fsq2iuRWiD9nXMUPdJdfJ4c3NDr1S-WAOBzEPih0UauPB3ijdJMZhZ3J_nAIy4-D9P3_xVnLeWjZthqlcysxVK77FLnEkkO4G_SUm43ICbOWAhLE5uQHPvmgZwNLLzAzs7hXTkE7HczMZf8" />
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors">
+                            </div>
+                        </div>
+                        <h3 class="text-2xl text-white font-light group-hover:text-primary transition-colors">Rare
+                            Spices</h3>
+                        <p class="text-gray-500 text-sm mt-2 font-light">Imported / Single Origin</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Section 5: Quote / Transition -->
+        <section class="py-40 px-6 bg-background-dark flex items-center justify-center text-center relative">
+            <div class="max-w-4xl relative z-10">
+                <span class="material-icons text-6xl text-primary/30 mb-8">format_quote</span>
+                <p class="text-4xl md:text-6xl text-white leading-tight font-display font-light">
+                    We don't just serve dinner. <br />
+                    <span class="text-gray-500">We curate</span> <span
+                        class="text-primary italic font-bold">memories.</span>
+                </p>
+            </div>
+        </section>
+
+        <aura-footer></aura-footer>
+
+    </main>
+</body>
+
+</html>

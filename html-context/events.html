@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Private Events &amp; Soirées | Aura Gastronomy</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,200;0,300;0,400;0,600;0,800;1,300;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d9b74a",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#201c12",
+                        "charcoal": "#1a1814",
+                        "charcoal-light": "#2a2721",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom Styles for luxurious feel */
+        .gold-border-top {
+            border-top: 1px solid rgba(217, 183, 74, 0.3);
+        }
+
+        .gold-border-bottom {
+            border-bottom: 1px solid rgba(217, 183, 74, 0.3);
+        }
+
+        .text-shadow-gold {
+            text-shadow: 0 0 20px rgba(217, 183, 74, 0.2);
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Form underline styles */
+        .lux-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(217, 183, 74, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .lux-input:focus {
+            border-bottom: 1px solid #d9b74a;
+            box-shadow: none;
+            outline: none;
+        }
+
+        /* Hide scrollbar for gallery but allow scroll */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200 antialiased selection:bg-primary selection:text-background-dark">
+    <!-- Navigation Overlay (Simplified for context) -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center mix-blend-difference text-white">
+        <div class="text-xl font-bold tracking-widest uppercase">Aura</div>
+        <div class="hidden md:flex space-x-8 text-sm tracking-widest uppercase">
+            <a class="hover:text-primary transition-colors" href="#">Menu</a>
+            <a class="hover:text-primary transition-colors" href="#">Reservations</a>
+            <a class="text-primary border-b border-primary pb-0.5" href="#">Private Dining</a>
+        </div>
+        <button class="md:hidden text-white">
+            <span class="material-icons">menu</span>
+        </button>
+    </nav>
+    <!-- Hero Section -->
+    <header class="relative h-screen w-full overflow-hidden flex items-center justify-center">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img alt="Dimly lit banquet table with candles" class="w-full h-full object-cover opacity-60"
+                data-alt="Dimly lit luxurious banquet table with candles and wine glasses"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB75Ky5_6d_FY9SuBCW2xw1NXGiqo9dNbPeyX-1xxigVdtzAon_2a043tKQD31JqyyxXtvfrrzT9Mrph-6cWr4Kl3JGI9Kt-9xhsVid0ZLGs1d19yOwkNomhL1ndez-XUmHXQmZbf-H8yhgD_QMbQHaI35Uw78BtT1p6o3Vdr7hhDUeuAE9iNetATVSqvzOez05-USZqz3wHgUJZhFNixD3qrTTy5eNeLAcbNfTrIZa7KLEfYEeR07wRkHji7hyHJntsg_OKnK-fVZg" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-background-dark"></div>
+        </div>
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+            <p class="text-primary uppercase tracking-[0.2em] text-sm mb-4 italic font-light animate-fade-in-up">The Art
+                of Gathering</p>
+            <h1
+                class="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 tracking-tight leading-none text-shadow-gold">
+                Private Events<br />
+                <span class="italic font-light text-primary">&amp; Soirées</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed mb-10">
+                Curated experiences for the discerning palate. Immerse your guests in an atmosphere of shadowy elegance
+                and culinary excellence.
+            </p>
+            <a class="inline-block px-8 py-3 border border-primary text-primary hover:bg-primary hover:text-background-dark transition-all duration-300 tracking-widest uppercase text-xs rounded"
+                href="#inquiry">
+                Plan Your Event
+            </a>
+        </div>
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+            <span class="text-[10px] uppercase tracking-widest text-white">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent"></div>
+        </div>
+    </header>
+    <!-- Editorial Intro Section -->
+    <section class="relative py-24 md:py-32 px-6 overflow-hidden">
+        <!-- Decorative Line -->
+        <div class="absolute top-0 left-10 right-10 h-[1px] bg-primary/20"></div>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <!-- Text Content -->
+            <div class="lg:col-span-5 relative z-10">
+                <span class="text-primary text-6xl absolute -top-10 -left-6 font-serif opacity-20">“</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-8 leading-tight">
+                    Where shadows dance <br />
+                    <span class="text-primary italic font-light">with candlelight.</span>
+                </h2>
+                <div class="space-y-6 text-gray-400 font-light leading-relaxed text-lg text-justify">
+                    <p>
+                        Beyond the mere act of dining lies the theater of the table. At Aura, we construct fleeting
+                        worlds of intimacy and grandeur. Our private dining spaces are not just rooms, but canvases for
+                        your most significant moments.
+                    </p>
+                    <p>
+                        From the delicate clinking of crystal to the floral scents drifting from bespoke arrangements,
+                        every sensory detail is calibrated for immersion. Whether an intimate anniversary or a corporate
+                        gala, we orchestrate the evening with the precision of a symphony.
+                    </p>
+                </div>
+                <div class="mt-10 flex items-center space-x-4">
+                    <span class="h-[1px] w-12 bg-primary"></span>
+                    <span class="italic text-primary text-sm">Michelin Guide Recognition 2024</span>
+                </div>
+            </div>
+            <!-- Image Composition -->
+            <div class="lg:col-span-7 relative">
+                <div class="relative z-10 ml-auto w-full md:w-4/5 aspect-[3/4]">
+                    <img alt="Abstract close up of floral centerpiece in dark room"
+                        class="w-full h-full object-cover rounded shadow-2xl brightness-90 contrast-125 grayscale-[20%]"
+                        data-alt="Close up detail of luxurious floral centerpiece with dramatic lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNSA8pyPIESuTdxkRHsOJjWLADGwPhi1YeinJAaE_kQWDFuyBA1TGoejaGuKZqBXv6cjT-lusNlTwfEjhaBwIdRydnGP9xpKAiCONQBc-DjLZX8onuT0wpXR7OSiK157uebiz2MoGbfLrG9ZIchpWyFpzZtqqpAC4urWqqyxbe5veGXXeA4HIq74qbEIiuexjm1kQOTwdbi1l_IVWsRVL6klQvzxTUtRVDJuGIOpJRy7JuCEe-HEziZvKea_dPwEemsL5Im9tIPPfn" />
+                    <!-- Overlay Card -->
+                    <div
+                        class="absolute -bottom-10 -left-10 md:-left-20 bg-charcoal-light p-8 max-w-xs border border-primary/30 shadow-xl hidden md:block">
+                        <p class="text-primary text-xs uppercase tracking-widest mb-2">The Aesthetic</p>
+                        <p class="text-white font-serif text-xl italic">"A brooding, romantic atmosphere that feels like
+                            a secret kept between friends."</p>
+                    </div>
+                </div>
+                <!-- Decorative Gold Block behind image -->
+                <div class="absolute top-10 -right-10 w-full h-full border border-primary/20 -z-10"></div>
+            </div>
+        </div>
+    </section>
+    <!-- The Spaces (Horizontal Scroll) -->
+    <section class="py-20 bg-charcoal relative">
+        <div class="px-6 md:px-12 mb-12 flex justify-between items-end">
+            <div>
+                <p class="text-primary uppercase tracking-widest text-xs mb-2">Venues</p>
+                <h2 class="text-4xl font-bold text-white">The Spaces</h2>
+            </div>
+            <div class="flex gap-4">
+                <button
+                    class="w-12 h-12 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-charcoal transition-all">
+                    <span class="material-icons">west</span>
+                </button>
+                <button
+                    class="w-12 h-12 rounded-full border border-primary/30 flex items-center justify-center text-primary hover:bg-primary hover:text-charcoal transition-all">
+                    <span class="material-icons">east</span>
+                </button>
+            </div>
+        </div>
+        <div class="flex overflow-x-auto gap-8 px-6 md:px-12 pb-12 hide-scroll snap-x">
+            <!-- Space 1 -->
+            <div class="min-w-[85vw] md:min-w-[45vw] lg:min-w-[30vw] snap-center group cursor-pointer relative">
+                <div class="relative aspect-[4/5] overflow-hidden rounded mb-6">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500 z-10">
+                    </div>
+                    <img alt="Dark wine cellar dining room"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                        data-alt="Intimate wine cellar dining room with brick walls and shelves of bottles"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJPCL7u9h-MpH11nq_P4uUu4l2mbLbsvFa4nXbtVa0DzWhf4dlc3EvCdMn6-n_5aDP4KDxMHmytC5KtEtmPbj3iZjJivThjk-0UsSr0Pb7S3SBDyjkOHqSkfTVST4-RIzNcghLnI95Z4vBRObkV0TAuBEzVpd47hQMaiO9mstgRTNS-SKTW3hIS4ZMN1rktc_AGhCSJkrr6bXA-OG9q4OW25iPzF_FKI4xa7uRQ-Wgvxx_ZOT8zxk1PsnvAMoKgqwyabC_ICAZHLCG" />
+                    <div class="absolute bottom-6 left-6 z-20">
+                        <span
+                            class="inline-block px-3 py-1 bg-primary text-background-dark text-xs uppercase font-bold tracking-wider mb-2">Seated:
+                            12</span>
+                    </div>
+                </div>
+                <h3 class="text-2xl text-white font-bold mb-1 group-hover:text-primary transition-colors">The Obsidian
+                    Room</h3>
+                <p class="text-gray-400 font-light italic text-sm">Intimate, Secluded, Soundproof</p>
+            </div>
+            <!-- Space 2 -->
+            <div class="min-w-[85vw] md:min-w-[45vw] lg:min-w-[30vw] snap-center group cursor-pointer relative">
+                <div class="relative aspect-[4/5] overflow-hidden rounded mb-6">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500 z-10">
+                    </div>
+                    <img alt="Grand dining hall with chandeliers"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                        data-alt="Spacious grand dining hall with high ceilings and modern chandeliers"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ9dLaB1z9AbSAtTMWBNGDQbymm1alOH3pmMfkLnibUCLVPtyICWrjf8BGZ7kGleYQRAH3ugKbPdmZ6oyttsDR4-twBoz6TZz7d6oLWqHLGXqnA-e8rYBhpgSf1phsqJ-qzmYxpy1ToNUxoRyM-y_OjypfQHQXwMy7q-ZwsGWYyfcEl_Tnqg43MEYsSBBtuQ4y6U70LpaOfcBqdxItGa8zAe9WADfYD2rIJ_dKv0wTJOtVVXTmRiAMO-YzXOxZgcuM5gDOzbZUyS6j" />
+                    <div class="absolute bottom-6 left-6 z-20">
+                        <span
+                            class="inline-block px-3 py-1 bg-primary text-background-dark text-xs uppercase font-bold tracking-wider mb-2">Seated:
+                            50 | Standing: 80</span>
+                    </div>
+                </div>
+                <h3 class="text-2xl text-white font-bold mb-1 group-hover:text-primary transition-colors">The Grand Hall
+                </h3>
+                <p class="text-gray-400 font-light italic text-sm">Opulent, Spacious, Versatile</p>
+            </div>
+            <!-- Space 3 -->
+            <div class="min-w-[85vw] md:min-w-[45vw] lg:min-w-[30vw] snap-center group cursor-pointer relative">
+                <div class="relative aspect-[4/5] overflow-hidden rounded mb-6">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500 z-10">
+                    </div>
+                    <img alt="Chefs table view of kitchen"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                        data-alt="Chef's table view looking into a professional active kitchen"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv1RFRYDjPIy2q_82IPExxosWRG8dGKxJ92EoA6mT-Qwkob7nNaBNOo-Jbrov6Beg0MBr_UOzGPejUor8POnjEx0TDFoVFW8wcrR5_MUGgScQuUuxPW3rBn1oPZ2CNHplgCtSOPIhxuZWd4KwmEA1hvkLaLwz5ekgSgsQcxqZygnexvYBqV7mLtv6prmocM73rFYuGGx1lXaEp0E9-7qSeXcAdIz9eEOzARUU7OJcKRI26uSuvKi2Jt2cUX2M0SU1DGO06u7TMti82" />
+                    <div class="absolute bottom-6 left-6 z-20">
+                        <span
+                            class="inline-block px-3 py-1 bg-primary text-background-dark text-xs uppercase font-bold tracking-wider mb-2">Seated:
+                            8</span>
+                    </div>
+                </div>
+                <h3 class="text-2xl text-white font-bold mb-1 group-hover:text-primary transition-colors">The Chef's
+                    Table</h3>
+                <p class="text-gray-400 font-light italic text-sm">Interactive, Dynamic, Exclusive</p>
+            </div>
+        </div>
+    </section>
+    <!-- Menu Showcase Section -->
+    <section class="relative py-24 px-6 overflow-hidden">
+        <!-- Background Texture -->
+        <div class="absolute inset-0 z-0">
+            <img alt="Abstract dark textured background" class="w-full h-full object-cover opacity-20 blur-sm"
+                data-alt="Dark abstract blurred background with hints of gold light"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhhyJlYjbvbCloCVHLmESAh16S2PbhLp3gHWjtSPTrEpkr_m_YpacukGBg6vQmcdkcOO2p3JSrAHBMoIUf0O86m2OxW0IXrnDX2pcowOm1vYG7qSTUHET3MAA-S5UUVPGbuysIh1nlwB_pT-X5bFD8sSvlN2idK8M9JDt5Z_enM7ZMl0V3BH0HUR5s6cuUwM_xPhNtzcpqB7DE3xVwnXRXU9VIWnXkDsWmSZIZRQcxIBszzJzWgeC1ebATXXZ214d9tbUF3GCRnyry" />
+            <div class="absolute inset-0 bg-background-dark/90"></div>
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <!-- Menu Description -->
+            <div class="w-full md:w-1/2 text-center md:text-left">
+                <p class="text-primary uppercase tracking-widest text-xs mb-4">Gastronomy</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Culinary <span
+                        class="text-primary italic font-light">Couture</span></h2>
+                <p class="text-gray-400 font-light leading-relaxed mb-8">
+                    Our Executive Chef crafts bespoke tasting menus tailored to the season and your preferences. From
+                    the sourcing of rare ingredients to the final plating, every dish is a statement of luxury.
+                </p>
+                <a class="inline-flex items-center text-white border-b border-primary pb-1 hover:text-primary transition-colors uppercase text-xs tracking-widest"
+                    href="#">
+                    Download Sample Menus <span class="material-icons text-sm ml-2">arrow_forward</span>
+                </a>
+            </div>
+            <!-- Floating Menu Card -->
+            <div class="w-full md:w-1/2">
+                <div
+                    class="bg-charcoal/80 backdrop-blur-md p-8 md:p-12 border border-primary/20 rounded shadow-2xl relative">
+                    <!-- Gold Accents -->
+                    <div class="absolute top-4 left-4 w-4 h-4 border-t border-l border-primary"></div>
+                    <div class="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-primary"></div>
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl text-white uppercase tracking-widest font-bold">The Autumn Soirée</h3>
+                        <p class="text-primary text-xs italic mt-1">7-Course Tasting Journey</p>
+                    </div>
+                    <div class="space-y-6">
+                        <div
+                            class="flex justify-between items-end border-b border-gray-700 pb-2 border-dashed border-opacity-30">
+                            <span class="text-gray-200 font-serif">Hokkaido Scallop</span>
+                            <span class="text-gray-500 text-xs italic">Yuzu, Caviar</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-end border-b border-gray-700 pb-2 border-dashed border-opacity-30">
+                            <span class="text-gray-200 font-serif">Truffle Risotto</span>
+                            <span class="text-gray-500 text-xs italic">Aged Parmesan, Gold Leaf</span>
+                        </div>
+                        <div
+                            class="flex justify-between items-end border-b border-gray-700 pb-2 border-dashed border-opacity-30">
+                            <span class="text-gray-200 font-serif">Wagyu A5 Striploin</span>
+                            <span class="text-gray-500 text-xs italic">Charcoal Grilled, Wasabi</span>
+                        </div>
+                        <div class="flex justify-between items-end pb-2">
+                            <span class="text-gray-200 font-serif">Dark Chocolate Sphere</span>
+                            <span class="text-gray-500 text-xs italic">Passionfruit, Warm Ganache</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-center">
+                        <p class="text-primary/60 text-[10px] uppercase tracking-widest">Wine pairings available upon
+                            request</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Inquiry Form Section -->
+    <section class="py-24 bg-background-dark border-t border-gray-800" id="inquiry">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="material-icons text-primary text-4xl mb-4">mail_outline</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Begin the Conversation</h2>
+                <p class="text-gray-400 font-light">Tell us about your vision. We will handle the rest.</p>
+            </div>
+            <form class="space-y-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="relative">
+                        <input class="lux-input w-full py-2 text-white placeholder-transparent peer" id="name"
+                            placeholder="Name" type="text" />
+                        <label
+                            class="absolute left-0 -top-3.5 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-primary peer-focus:text-xs"
+                            for="name">Full Name</label>
+                    </div>
+                    <div class="relative">
+                        <input class="lux-input w-full py-2 text-white placeholder-transparent peer" id="email"
+                            placeholder="Email" type="email" />
+                        <label
+                            class="absolute left-0 -top-3.5 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-primary peer-focus:text-xs"
+                            for="email">Email Address</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="relative">
+                        <input class="lux-input w-full py-2 text-white placeholder-transparent peer" id="phone"
+                            placeholder="Phone" type="text" />
+                        <label
+                            class="absolute left-0 -top-3.5 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-primary peer-focus:text-xs"
+                            for="phone">Phone Number</label>
+                    </div>
+                    <div class="relative">
+                        <input class="lux-input w-full py-2 text-white placeholder-transparent peer" id="date"
+                            onblur="(this.type='text')" onfocus="(this.type='date')" placeholder="Preferred Date"
+                            type="text" />
+                        <label
+                            class="absolute left-0 -top-3.5 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-primary peer-focus:text-xs"
+                            for="date">Preferred Date</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="relative">
+                        <select class="lux-input w-full py-2 text-white bg-transparent" id="guests">
+                            <option class="bg-charcoal text-gray-400">Select Guest Count</option>
+                            <option class="bg-charcoal">2 - 8 Guests</option>
+                            <option class="bg-charcoal">9 - 20 Guests</option>
+                            <option class="bg-charcoal">21 - 50 Guests</option>
+                            <option class="bg-charcoal">50+ Guests</option>
+                        </select>
+                        <label class="absolute left-0 -top-5 text-primary text-xs" for="guests">Guest Count</label>
+                    </div>
+                    <div class="relative">
+                        <select class="lux-input w-full py-2 text-white bg-transparent" id="type">
+                            <option class="bg-charcoal text-gray-400">Select Event Type</option>
+                            <option class="bg-charcoal">Corporate Dinner</option>
+                            <option class="bg-charcoal">Wedding Reception</option>
+                            <option class="bg-charcoal">Birthday Celebration</option>
+                            <option class="bg-charcoal">Anniversary</option>
+                            <option class="bg-charcoal">Other</option>
+                        </select>
+                        <label class="absolute left-0 -top-5 text-primary text-xs" for="type">Event Type</label>
+                    </div>
+                </div>
+                <div class="relative">
+                    <textarea class="lux-input w-full py-2 text-white placeholder-transparent peer resize-none"
+                        id="vision" placeholder="Vision" rows="2"></textarea>
+                    <label
+                        class="absolute left-0 -top-3.5 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-2 peer-focus:-top-3.5 peer-focus:text-primary peer-focus:text-xs"
+                        for="vision">Vision for the Event (Optional)</label>
+                </div>
+                <div class="pt-8 text-center">
+                    <button
+                        class="group relative px-10 py-4 overflow-hidden rounded bg-transparent text-primary border border-primary font-bold uppercase tracking-widest text-sm hover:text-charcoal transition-colors duration-300"
+                        type="button">
+                        <span
+                            class="absolute inset-0 w-full h-full bg-primary transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out"></span>
+                        <span class="relative z-10">Request Availability</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-charcoal pt-20 pb-10 border-t border-primary/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div class="md:col-span-1">
+                <h3 class="text-2xl font-bold text-white tracking-widest uppercase mb-6">Aura</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Elevating gastronomy to an art form. Experience the sublime in every bite, the elegance in every
+                    shadow.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-primary text-xs uppercase tracking-widest mb-6">Contact</h4>
+                <p class="text-gray-400 text-sm mb-2">123 Culinary Ave, New York, NY</p>
+                <p class="text-gray-400 text-sm mb-2">+1 (212) 555-0199</p>
+                <p class="text-gray-400 text-sm">privatedining@aura.com</p>
+            </div>
+            <div>
+                <h4 class="text-primary text-xs uppercase tracking-widest mb-6">Social</h4>
+                <div class="flex space-x-4">
+                    <a class="text-gray-400 hover:text-white transition-colors" href="#">Instagram</a>
+                    <a class="text-gray-400 hover:text-white transition-colors" href="#">Twitter</a>
+                    <a class="text-gray-400 hover:text-white transition-colors" href="#">LinkedIn</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-primary text-xs uppercase tracking-widest mb-6">Newsletter</h4>
+                <div class="flex border-b border-gray-600 pb-2">
+                    <input
+                        class="bg-transparent border-none text-white w-full focus:ring-0 px-0 placeholder-gray-600 text-sm"
+                        placeholder="Email Address" type="email" />
+                    <button class="text-primary text-sm uppercase font-bold">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 text-center border-t border-gray-800 pt-8">
+            <p class="text-gray-600 text-xs">© 2024 Aura Gastronomy. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <!-- Sticky Book Now Button -->
+    <a class="fixed bottom-8 right-8 z-50 bg-primary text-charcoal px-6 py-3 rounded shadow-lg shadow-primary/20 font-bold uppercase tracking-widest text-xs hover:bg-white transition-colors duration-300 flex items-center gap-2"
+        href="#inquiry">
+        <span class="material-icons text-sm">calendar_today</span>
+        Book Now
+    </a>
+</body>
+
+</html>

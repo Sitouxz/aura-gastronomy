@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Table Reservations - Aura Gastronomy</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="js/components.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d9b74a",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#201c12",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #201c12;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3a3424;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d9b74a;
+        }
+
+        .glass-panel {
+            background: rgba(32, 28, 18, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(217, 183, 74, 0.1);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200 min-h-screen relative overflow-x-hidden selection:bg-primary selection:text-black">
+    <!-- Background Image Layer -->
+    <div class="fixed inset-0 z-0">
+        <img alt="Blurred wine cellar with warm bokeh lighting" class="w-full h-full object-cover opacity-100"
+            data-alt="Blurred wine cellar with warm bokeh lighting"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM6wMejuZB2yt62s42V6H599S6TwIrqI3nbbk-iaX-Eh6IO4_WF4p69MROHRUhBXdidCSa0rLqrKPRnyGFHigWTWjNfMgyrquf234f_c7KvQ7cS2lcXq5CfS4FKobouTRm-6ctCu-gPytnO_MWD51pACNRb9PAsdDWT-A7Oa2jwcsShS9lpURcGsO8rXi2ol6XTnGglXVhibWig1rTcPE4PgLNPjWnfmPqnoVM-CMYWD6x0czfSSYwFsYfmaTAaiB6fGTC2unMB0Pl" />
+        <div class="absolute inset-0 bg-background-dark/80 mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-background-dark/90"></div>
+    </div>
+
+    <aura-header></aura-header>
+
+    <!-- Main Content -->
+    <main
+        class="relative z-10 w-full min-h-[calc(100vh-100px)] flex flex-col justify-center items-center px-4 py-12 pt-32">
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Reservation Form Section -->
+            <div class="lg:col-span-7 glass-panel rounded-lg p-8 md:p-12 shadow-2xl relative overflow-hidden group">
+                <!-- Decorative Gold Accent -->
+                <div
+                    class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50">
+                </div>
+                <div class="mb-10 text-center">
+                    <h1 class="text-4xl md:text-5xl font-light text-white mb-2">Reserve a Table</h1>
+                    <p class="text-primary/80 uppercase tracking-widest text-xs font-bold">An Exclusive Experience</p>
+                </div>
+                <form class="space-y-8">
+                    <!-- Date & Guests Row -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="block text-xs uppercase tracking-widest text-gray-400">Date</label>
+                            <div class="relative group/input">
+                                <span
+                                    class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-primary">calendar_today</span>
+                                <input
+                                    class="w-full bg-background-dark/50 border border-white/10 text-white pl-12 pr-4 py-4 rounded focus:ring-1 focus:ring-primary focus:border-primary transition-all placeholder-gray-500 cursor-pointer hover:border-primary/50"
+                                    onblur="(this.type='text')" onfocus="(this.type='date')" placeholder="Select Date"
+                                    type="text" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs uppercase tracking-widest text-gray-400">Guests</label>
+                            <div class="relative group/input">
+                                <span
+                                    class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-primary">people</span>
+                                <select
+                                    class="w-full bg-background-dark/50 border border-white/10 text-white pl-12 pr-4 py-4 rounded focus:ring-1 focus:ring-primary focus:border-primary transition-all appearance-none cursor-pointer hover:border-primary/50">
+                                    <option>2 Guests</option>
+                                    <option>1 Guest</option>
+                                    <option>3 Guests</option>
+                                    <option>4 Guests</option>
+                                    <option>5+ Guests (Contact Us)</option>
+                                </select>
+                                <span
+                                    class="material-icons absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">expand_more</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Time Slots -->
+                    <div class="space-y-4">
+                        <label class="block text-xs uppercase tracking-widest text-gray-400">Available Times <span
+                                class="text-gray-600 ml-2 normal-case tracking-normal">Dinner Service</span></label>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                            <button
+                                class="py-3 px-2 rounded border border-white/10 text-sm text-gray-400 hover:border-primary hover:text-primary transition-all"
+                                type="button">5:30 PM</button>
+                            <button
+                                class="py-3 px-2 rounded border border-white/10 text-sm text-gray-400 hover:border-primary hover:text-primary transition-all"
+                                type="button">6:00 PM</button>
+                            <button
+                                class="py-3 px-2 rounded border border-white/10 text-sm text-gray-400 hover:border-primary hover:text-primary transition-all"
+                                type="button">6:30 PM</button>
+                            <button
+                                class="py-3 px-2 rounded bg-primary text-background-dark font-bold border border-primary shadow-[0_0_15px_rgba(217,183,74,0.3)]"
+                                type="button">7:00 PM</button>
+                            <button
+                                class="py-3 px-2 rounded border border-white/10 text-sm text-gray-400 hover:border-primary hover:text-primary transition-all"
+                                type="button">7:30 PM</button>
+                            <button
+                                class="py-3 px-2 rounded border border-white/10 text-sm text-gray-400 hover:border-primary hover:text-primary transition-all"
+                                type="button">8:00 PM</button>
+                        </div>
+                    </div>
+                    <!-- Contact Info -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="block text-xs uppercase tracking-widest text-gray-400">Full Name</label>
+                            <input
+                                class="w-full bg-background-dark/50 border border-white/10 text-white px-4 py-4 rounded focus:ring-1 focus:ring-primary focus:border-primary transition-all placeholder-gray-500 hover:border-primary/50"
+                                placeholder="John Doe" type="text" />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs uppercase tracking-widest text-gray-400">Phone Number</label>
+                            <input
+                                class="w-full bg-background-dark/50 border border-white/10 text-white px-4 py-4 rounded focus:ring-1 focus:ring-primary focus:border-primary transition-all placeholder-gray-500 hover:border-primary/50"
+                                placeholder="+1 (555) 000-0000" type="tel" />
+                        </div>
+                    </div>
+                    <!-- Special Requests -->
+                    <div class="space-y-2">
+                        <label class="block text-xs uppercase tracking-widest text-gray-400 flex justify-between">
+                            <span>Special Requests</span>
+                            <span class="text-gray-600 normal-case tracking-normal">Optional</span>
+                        </label>
+                        <textarea
+                            class="w-full bg-background-dark/50 border border-white/10 text-white px-4 py-3 rounded focus:ring-1 focus:ring-primary focus:border-primary transition-all placeholder-gray-500 hover:border-primary/50 resize-none"
+                            placeholder="Allergies, dietary restrictions, or special occasions..." rows="2"></textarea>
+                    </div>
+                    <!-- Submit Button -->
+                    <button
+                        class="w-full bg-primary hover:bg-[#c2a33f] text-background-dark font-bold text-lg py-4 rounded shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300 transform hover:-translate-y-0.5 mt-4 tracking-wide uppercase"
+                        type="button">
+                        Confirm Reservation
+                    </button>
+                    <p class="text-center text-xs text-gray-500 mt-4">
+                        By booking, you agree to our cancellation policy.
+                    </p>
+                </form>
+            </div>
+            <!-- Info Sidebar -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Info Card -->
+                <div class="glass-panel rounded-lg p-8 relative overflow-hidden">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="p-3 rounded-full bg-primary/10 text-primary border border-primary/20">
+                            <span class="material-icons text-xl">checkroom</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-white mb-1">Dress Code</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Smart Elegant. We politely request that gentlemen wear jackets. Athletic wear, shorts,
+                                and open shoes are not permitted.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="h-px w-full bg-white/5 my-6"></div>
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 rounded-full bg-primary/10 text-primary border border-primary/20">
+                            <span class="material-icons text-xl">access_time</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-white mb-1">Timing Policy</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Please arrive on time. We hold reservations for a grace period of 15 minutes before
+                                offering the table to our waitlist.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Location / Map Card -->
+                <div class="glass-panel rounded-lg overflow-hidden group">
+                    <div class="h-48 w-full bg-gray-800 relative overflow-hidden">
+                        <!-- Simulated Stylized Map Image -->
+                        <img alt="Dark map interface showing city streets"
+                            class="w-full h-full object-cover opacity-60 grayscale group-hover:scale-105 transition-transform duration-700"
+                            data-alt="Dark map interface showing city streets" data-location="New York City"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAav4SF_bRSQF6vyr48NLRlZuyJD5HpSctYNfOHC3H3D5LGgchMmI66NA6ohMfXgWH8m39g4MTt73aVgRQ9qGog5VfDcSv-py9GJoH2guVqTQt08GTnMOSwoG0JZwn_fSrRzNKttMxOJp04WwlQIT4dUHbP23MysAfoJ2kAyt7y_YoYbbDEFiYy0Rn5bfbJJ4Al1THYG6Hw0oE0Xhsmy4yUd1ddO-Gd_ZxIxKLMpj0JyxtlqWicv_ZxrGXvN9LbTPlVZ4nj6e_QiBWq" />
+                        <div class="absolute inset-0 bg-background-dark/40"></div>
+                        <!-- Map Pin -->
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
+                            <span class="material-icons text-primary text-4xl drop-shadow-lg">location_on</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-white text-lg font-medium mb-1">Aura Gastronomy</h3>
+                        <p class="text-gray-400 text-sm mb-4">44 West St, New York, NY 10006</p>
+                        <div class="flex flex-col gap-3">
+                            <a class="flex items-center gap-3 text-sm text-gray-300 hover:text-primary transition-colors group/link"
+                                href="#">
+                                <span
+                                    class="material-icons text-primary/60 group-hover/link:text-primary text-sm">phone</span>
+                                +1 (212) 555-0199
+                            </a>
+                            <a class="flex items-center gap-3 text-sm text-gray-300 hover:text-primary transition-colors group/link"
+                                href="#">
+                                <span
+                                    class="material-icons text-primary/60 group-hover/link:text-primary text-sm">email</span>
+                                reservations@auragastronomy.com
+                            </a>
+                        </div>
+                        <button
+                            class="mt-6 w-full py-3 rounded border border-white/10 text-white text-sm uppercase tracking-wider hover:bg-white/5 hover:border-primary/50 transition-all flex items-center justify-center gap-2">
+                            Get Directions
+                            <span class="material-icons text-base">arrow_outward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aura-footer></aura-footer>
+
+</body>
+
+</html>
